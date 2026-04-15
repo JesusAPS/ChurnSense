@@ -1,0 +1,26 @@
+# ─── Entorno Virtual ──────────────────────────────────────────
+venv/
+.venv/
+env/
+
+# ─── Python Cache ─────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+
+# ─── Modelos Entrenados (se regeneran con churn_train.py) ─────
+models/*.pkl
+
+# ─── Logs de Entrenamiento (se regeneran cada ejecución) ──────
+outputs/reports/*.log
+
+# ─── Sistema Operativo ───────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── IDEs ─────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
