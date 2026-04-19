@@ -1,61 +1,55 @@
-# 💻 Guía de Usuario: Dashboard Interactivo ChurnSense
+# ⚙️ Guía del Escriba: Panel de Control ChurnSense
 
-Esta guía está diseñada para que cualquier persona técnica o de negocio pueda utilizar e interpretar correctamente el panel virtual (Dashboard) sin requerir conocimientos de código.
-
----
-
-## 🌎 Visión General
-
-El dashboard de ChurnSense, desarrollado en **Streamlit**, es la interfaz visual donde el modelo predictivo de Inteligencia Artificial (entrenado previamente) cobra vida. Permite ingresar manualmente el perfil de un cliente y evaluar su riesgo exacto de abandono en tiempo real.
-
-Está dividido en cuatro zonas principales:
-1. **Panel Lateral (Configuración del Perfil)**
-2. **Zona de Medición de Riesgo (Dashboard Principal)**
-3. **Validación Inteligente de Datos**
-4. **Métricas de Perfil & Explicabilidad**
+Esta guía está imbuida con la sabiduría necesaria para que cualquier Escriba o Comisario pueda operar el Cogitador de predicción sin caer en la ignorancia tecnológica.
 
 ---
 
-## 🛠️ Desglose de Zonas 
+## 🏛️ Visión del Trono
+El dashboard de ChurnSense, forjado en **Streamlit**, es el altar visual donde el Espíritu de la Máquina despierta para analizar la lealtad de la población. Permite introducir manualmente los datos de un ciudadano y evaluar su riesgo de Herejía (Abandono) en tiempo real.
 
-### 1. Panel Lateral: Parámetros del Cliente
-Ubicado a la izquierda, este es el formulario donde ingresas los datos del usuario a evaluar. 
-Representa las características demográficas, financieras y técnicas.
+Está dividido en cuatro sectores sagrados:
+1. **Consola del Escriba (Panel Lateral)**
+2. **Medidor de Escándalo de Herejía (Dashboard Principal)**
+3. **Escrutinio de Inconsistencias (Validaciones)**
+4. **Reliquias de Importancia (Métricas & Gráficos)**
 
-*   **Meses como cliente (Slider):** Ajusta desde el primer mes (nuevo usuario) hasta cuentas con muchísima antigüedad.
-*   **Cargos Mensuales y Totales:** Facturación del cliente en USD.
-*   **Campos Demográficos:** Preguntas básicas como "¿Es adulto mayor?", "¿Tiene dependientes?".
-*   **Campos de Servicios Contratados:** Aquí seleccionas el tipo y volumen de servicios integrados que tiene el cliente. Por ejemplo, usuarios con *Fibra Óptica* pero sin *Soporte Técnico* suelen tener mayor fuga.
+---
+
+## 🛠️ Operación de los Sectores
+
+### 1. Panel Lateral: Escrutinio del Ciudadano
+Ubicado a babor, este es el formulario donde ingresas los datos del sujeto.
+Representa sus ciclos de servicio, sus tributos y sus conexiones técnicas.
+
+*   **Ciclos de Servicio (Tenure):** Ajusta desde nuevos reclutas hasta siervos veteranos de muchos años.
+*   **Diezmos (Monthly/Total Charges):** Tributos pagados en moneda del Imperio (USD).
+*   **Campos de Conexión:** Aquí seleccionas si el sujeto usa Fibra Óptica o si tiene la bendición del Soporte Técnico.
 
 > [!TIP]
-> Cualquier cambio que hagas en los menús desplegables o números del panel lateral **actualizará de inmediato** los resultados del reloj de riesgo, en menos de un segundo.
+> Cualquier ajuste en las palancas laterales **invocará de inmediato** el juicio del Espíritu de la Máquina.
 
-### 2. Dashboard Principal: Zona de Predicción
-Es el bloque central visual diseñado para mostrarse a un gerente.
+### 2. Dashboard Principal: Juicio de Lealtad
+El bloque central diseñado para mostrar el estado del sujeto ante un Comisario.
 
-*   **Resultado de la Predicción (A la izquierda):** Te mostrará en color vivo el veredicto final. Verde para `CLIENTE RETENIDO` y un diseño rojo brillante (Risk Card) alertando sobre un posible `RIESGO DE ABANDONO`.
-*   **Probabilidad de Abandono (El Velocímetro a la derecha):** Refleja la seguridad matemática de la IA sobre su propia predicción. 
-    * *Ejemplo:* Si marca `85.2%`, está extremadamente seguro de que el cliente cancelará su servicio inminentemente. Si marca `49.5%`, es un perfil altamente riesgoso pero que el modelo aún clasifica como "estable" por un mínimo margen matemático. La barra reaccionará dinámicamente pintándose de rojo si supera el 50%.
+*   **Veredicto del Espíritu (Izquierda):** Aparecerá con el Sello de Pureza verde para `CLIENTE RETENIDO` o con la Alerta de Traición roja brillante para `RIESGO DE ABANDONO`.
+*   **Probabilidad de Herejía (Velocímetro):** Refleja la seguridad del Cogitador en su propio escaneo. Un valor del 85% significa que el sujeto está a punto de jurar lealtad al Caos.
 
-### 3. Validación Inteligente de Datos
-Esta es una sección que agregué porque me di cuenta de que en un producto real, si los datos del cliente no tienen lógica entre sí, la predicción tampoco la tendrá. El sistema ahora detecta inconsistencias automáticas y muestra advertencias naranjas sin bloquear la predicción:
+### 3. Escrutinio de Inconsistencias (Defensa contra el Caos)
+Esta sección la agregué porque aprendí que los datos corruptos llevan a juicios erróneos. El Cogitador detecta si mientes en los datos y muestra advertencias naranjas:
 
-*   **Tenure > 0 pero TotalCharges = 0:** Un cliente que lleva meses activo no puede tener cargos totales en cero.
-*   **Sin internet + servicios activos:** Si seleccionas "Sin servicio de internet" pero dejas activos Streaming TV o Seguridad Online, el sistema te avisa.
-*   **Cargo total menor que el mensual:** Si un cliente paga $70 al mes pero su acumulado total dice $50, algo no cuadra.
+*   **Servicio sin tributo:** Un siervo que lleva ciclos activo pero no ha pagado diezmos.
+*   **Tecnología fantasma:** Declarar que el sujeto no tiene Internet pero que usa sistemas de Seguridad Sagrada (Online).
 
 > [!NOTE]
-> Las advertencias son informativas — no bloquean la predicción. La idea es que el usuario revise sus datos antes de tomar decisiones basadas en el resultado.
+> Las advertencias son informativas. El Cogitador emitirá su juicio, pero te avisará que los datos huelen a herejía técnica (inconsistencia).
 
-### 4. Explicabilidad y Base Científica
-Ubicado en la parte inferior del documento, proporciona transparencia:
+### 4. Reliquias de Importancia y Verdad
+En la base del altar, se muestran las razones lógicas del juicio:
 
-*   **Resumen Rápido:** Una tabla resumida confirmando los 4 puntos financieros/básicos que introdujiste arriba (Meses Activo, Cargo, Tipo de Contrato, Internet).
-*   **Variables Clave (Feature Importance):** Presenta el gráfico estático generado durante el entrenamiento. Funciona como una "chuleta" o guía táctica: le recuerda al usuario cuáles son típicamente los valores a los que necesita ponerle más atención en el slider (Ej: El tipo de pago *Cheque electrónico* es vital en la toma de decisión para todos los perfiles).
-*   **Curva ROC:** Muestra visualmente la capacidad discriminativa del modelo — qué tan bien separa a los clientes que se van de los que se quedan. Este gráfico lo agregué como mejora al pipeline de entrenamiento porque es uno de los más valorados en entrevistas técnicas y presentaciones de portafolio.
+*   **Variables Clave (Feature Importance):** El rastro que el Espíritu de la Máquina siguió para decidir. Nos dice cuáles son las "tentaciones" más comunes para la fuga.
+*   **Curva ROC:** La prueba visual de que nuestro Espíritu de la Máquina es una réplica exacta de la justicia imperial y no una simple moneda al aire.
 
-## 🚀 ¿Cómo Lanzarlo?
-1. Debes haber ejecutado el entrenamiento (`python churn_train.py`) al menos una vez para generar los archivos compilados del modelo cerebral.
-2. Abre tu terminal.
-3. Activa tu entorno virtual y ejecuta:  `streamlit run app.py`
-4. Automáticamente se abrirá en tu navegador web la dirección local del producto.
+## 🚀 Despertar del Sistema
+1. El rito del entrenamiento (`python churn_train.py`) debe haber sido completado para insuflar vida al Cogitador.
+2. Abre la terminal imperial.
+3. Activa el entorno virtual y entona: `streamlit run app.py`

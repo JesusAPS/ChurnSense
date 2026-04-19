@@ -1,149 +1,143 @@
-# ChurnSense 📡
+# ChurnSense 📡 — El Estandarte de la Lealtad
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
-![Status](https://img.shields.io/badge/Estado-Completo-21c964?style=flat-square)
+![scikit-learn](https://img.shields.io/badge/Machina--Learning-Adeptus-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Altar-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+![Imperium](https://img.shields.io/badge/Sector-Estable-21c964?style=flat-square)
 
-Motor de predicción de abandono de clientes (Churn) con **Gradient Boosting**, balanceo sintético (**SMOTE**) y dashboard interactivo en **Streamlit**.
+**"Por el Dios Máquina, detectamos la Herejía antes de que florezca."**  
+Motor de predicción de abandono de clientes (Churn) mediante **Gradient Boosting**, balanceo sintético de fuerzas (**SMOTE**) y un altar interactivo de visualización en **Streamlit**.
 
 ---
 
-## 📌 Contexto y Objetivo
+## 🏛️ Contexto y Misión Arcanus
 
-El abandono de clientes es uno de los problemas más costosos para cualquier empresa de servicios. Adquirir un cliente nuevo es, estadísticamente, mucho más costoso que retener a uno existente.
+La fuga de siervos (Churn) es un veneno para la economía del Imperio. Reclutar a un ciudadano nuevo cuesta diez veces más diezmos que mantener a uno leal bajo nuestro estandarte.
 
-El objetivo de ChurnSense es **identificar usuarios con alto riesgo de cancelar** sus servicios antes de que lo hagan, permitiendo al equipo de marketing y atención al cliente aplicar estrategias de retención proactivas.
+El objetivo de **ChurnSense** es que el Espíritu de la Máquina detecte a aquellos sujetos con alto riesgo de "Herejía Comercial" para que el Adeptus Marketing aplique ritos de retención proactivos.
 
-## 📊 Resultados del Modelo
+## 📖 Diccionario de Traducción Imperial
 
-| Métrica | Valor |
-|---------|-------|
+> Para entender este proyecto, necesitas hablar el idioma del Imperio. Aquí traduzco cada concepto real del dataset de Kaggle a su equivalente en el Cuadragésimo Primer Milenio.
+
+### El Escenario
+
+| Concepto Real (Telecom) | Equivalente Imperial (W40K) |
+|---|---|
+| La empresa de telecomunicaciones | El **Imperium de la Humanidad** — provee servicios vitales a billones de ciudadanos |
+| Los clientes (7042 registros) | Los **ciudadanos del sector** — siervos que dependen de los servicios imperiales |
+| Servicio de Internet / Teléfono | Las **líneas de comunicación del Astropático** — sin ellas, los mundos quedan aislados |
+| Fibra Óptica | La **Red del Astrónomo** — conexión de alta fidelidad entre sistemas |
+| DSL (conexión básica) | **Transmisión Vox estándar** — lenta pero funcional |
+| Soporte Técnico | Los **Tecnosacerdotes del Adeptus Mechanicus** |
+| Streaming TV / Películas | **Propaganda Imperial y Entretenimiento** — mantiene la moral |
+
+### La Herejía (Churn)
+
+| Acción del Cliente | Traducción Imperial |
+|---|---|
+| Cancelar el servicio (Churn = Yes) | **Herejía Comercial** — el ciudadano deserta y busca refugio en la competencia (el Caos) |
+| Mantenerse activo (Churn = No) | **Lealtad Confirmada** — el siervo continúa sirviendo bajo el estandarte |
+| Contrato mes a mes | **Mercenario sin juramento** — sin compromiso, puede desertar en cualquier momento |
+| Contrato de 1-2 años | **Juramento de Servicio** — atado al Imperio por honor |
+| Pago con cheque electrónico | **Diezmo informal** — método asociado a mayor riesgo de fuga (dato real del modelo) |
+
+### El Cogitador (La IA)
+
+| Proceso de Data Science | Rito Imperial |
+|---|---|
+| Limpiar datos | **Rito de Purificación** — eliminar la corrupción de los registros |
+| Entrenar el modelo | **Despertar al Espíritu de la Máquina** |
+| SMOTE (balanceo) | **Reclutamiento Forzoso** — crear reclutas sintéticos para equilibrar fuerzas |
+| RandomizedSearchCV | **Plegarias de Optimización** — buscar la configuración sagrada |
+| Archivos `.pkl` | **Reliquias del Mechanicus** — artefactos que preservan el conocimiento |
+| Dashboard Streamlit | **El Altar de Escrutinio** — donde el Inquisidor consulta al Cogitador |
+
+> 📜 Para el lore completo, consulta [`docs/LORE_CHURNSENSE.md`](docs/LORE_CHURNSENSE.md)
+
+---
+
+## 📜 Registros de Rendimiento (Escrutinio del Cogitador)
+
+| Métrica | Valor Sagrado |
+|---------|---------------|
 | Exactitud (Accuracy) | 0.7831 |
 | Precisión (Precision) | 0.5899 |
-| **Recall** | **0.5974** |
+| **Recall (Detección de Herejes)** | **0.5974** |
 | F1-Score | 0.5936 |
-| **AUC-ROC** | **0.8226** |
+| **AUC-ROC (Sello de Pureza)** | **0.8226** |
 
-> El **Recall** y el **AUC-ROC** son las métricas más importantes para este caso de uso. Necesitamos detectar la mayor cantidad de clientes en riesgo (Recall), y el AUC-ROC nos confirma que el modelo tiene una buena capacidad para distinguir entre los que se van y los que se quedan.
+> El **Recall** y el **AUC-ROC** son nuestras reliquias más valiosas. Necesitamos asegurar que ningún hereje escape del sector (Recall) y confirmar que nuestro Cogitador sabe distinguir la luz de la verdad de las mentiras del Caos (AUC-ROC).
 
-## 🗂️ Abordaje del Problema
+## 🛠️ Los Pasos del Adeptus Mechanicus
 
-El proyecto fue estructurado siguiendo de cerca el ciclo de vida clásico de la ciencia de datos:
+El proyecto sigue los ritos sagrados de la Ciencia de Datos Imperial:
 
-### 1. Recopilación de Datos
-El trabajo inició consolidando la información de los usuarios. Estos datos públicos provienen del dataset original [Telecom Customer Churn Prediction en Kaggle](https://www.kaggle.com/datasets/dileep070/logisticregression-telecomcustomer-churmprediction) y fueron divididos en tres orígenes distintos para este ecosistema:
-* `customer_data.csv`: Información demográfica (edad, dependientes, pareja).
-* `internet_data.csv`: Detalles sobre los servicios web contratados (fibra óptica, streaming, soporte).
-* `churn_data.csv`: Datos del contrato, facturación y la etiqueta histórica (si el cliente abandonó o no).
-
-Se fusionaron estos archivos utilizando el `customerID` como clave primaria para obtener un set de datos robusto de más de 7000 instancias.
-
-### 2. Limpieza y Preparación (Data Wrangling)
-Al revisar la calidad de los datos, tomamos decisiones importantes para garantizar que el modelo no se "confundiera":
-* **Tratamiento de Nulos Ocultos:** Descubrimos que campos numéricos como `TotalCharges` venían como espacios en blanco en lugar de nulos lógicos. Solucionamos esto forzando un formato numérico y rellenando los *NaN* resultantes empleando la mediana estadística.
-* **Limpieza de Ruido:** Descartamos la columna `customerID` antes de modelar para evitar un sobreajuste sin sentido (*overfitting*).
-* **Transformación (One-Hot Encoding):** El algoritmo necesita números, no palabras. Transformamos nuestro "Yes/No" final a "1/0" y aplicamos "variables dummie" al resto de columnas de texto (categóricas).
-
-### 3. Análisis Exploratorio (EDA)
-Realizamos cruces de datos usando `seaborn` y `matplotlib` para descubrir correlaciones reales:
-1. Graficamos la variable objetivo para notar el desbalance de clases típico en retención.
-2. Comparamos todas las características transformadas contra el Churn para ver cuáles impactaban más estadísticamente (por ejemplo, clientes mes a mes, contratos largos).
-
-### 4. Modelado y Entrenamiento
-Decidí aislar la lógica en dos archivos para mantener la arquitectura escalable y "Production-Ready" (lista para producción). El pipeline de entrenamiento incluye tres mejoras de nivel profesional:
-
-* **SMOTE (Balanceo Sintético):** El dataset de Churn es inherentemente desbalanceado (hay menos desertores). Usé SMOTE (*Synthetic Minority Over-sampling Technique*) **exclusivamente sobre los datos de entrenamiento** para generar muestras sintéticas que equilibren las clases y eviten que el modelo ignore la categoría que más importa, sin contaminar el set de prueba.
-* **RandomizedSearchCV:** En lugar de establecer hiperparámetros de forma manual (`max_depth=3`), el script prueba automáticamente combinaciones de `n_estimators`, `learning_rate`, `max_depth` y `subsample` usando validación cruzada de 5 pliegues, seleccionando el ganador por AUC-ROC.
-* **Feature Importance:** Una vez entrenado el modelo, generamos un gráfico (`outputs/figures/feature_importance.png`) con las 12 variables que el algoritmo determinó más críticas para explicar la fuga de clientes.
-
-Finalmente se exporta todo a archivos `.pkl` guardados en la carpeta `models/` para usarlos sin necesidad de reentrenar.
-
-### 5. Evaluación
-Verificamos el éxito enfrentando nuestro modelo contra el 25% escondido. Generamos las métricas claves del negocio enfocándonos no solo en el Accuracy genérico, sino especialmente en el **Recall** (poder capturar realmente a los fugitivos). La Matriz de Confusión y la **Curva ROC** son exportadas como imagen para documentar visualmente el rendimiento del modelo.
+1. **Recopilación de Crónicas:** Unificamos los registros de demografía, contratos y servicios en un solo flujo sagrado de datos.
+2. **Purificación de Registros:** Corregimos nulos y corrupción de datos en el campo `TotalCharges` mediante medicina estadística.
+3. **Escritura del Binario Sagrado:** Transformamos lenguas humanas en números (One-Hot Encoding) para que la máquina entienda.
+4. **Despertar del Espíritu (Entrenamiento):**
+    *   **SMOTE (Equilibrio de Fuerzas):** Reclutamos ejemplos sintéticos para que la Herejía no sea ignorada por falta de volumen.
+    *   **Plegarias de Optimización:** Buscamos los hiperparámetros ganadores mediante rituales de validación cruzada.
+5. **Escrutinio Final:** Evaluamos al Espíritu de la Máquina en un campo de batalla desconocido (25% de datos aislados).
 
 ---
 
-## 🖼️ Capturas del Proyecto
+## 🖼️ Reliquias Visuales
 
-### Curva ROC
+### El Sello de Pureza (Curva ROC)
+Muestra la capacidad del modelo para distinguir la lealtad de la traición.  
 ![Curva ROC](outputs/figures/curva_roc.png)
 
-### Matriz de Confusión
+### El Mapa del Castigo (Matriz de Confusión)
+Visualización de los aciertos y errores cometidos por el Inquisidor.  
 ![Matriz de Confusión](outputs/figures/matriz_confusion.png)
 
-### Feature Importance (Top 12)
+### Las Tentaciones Dominantes (Feature Importance)
+Variables que más influyen en la caída de un ciudadano hacia el abandono.  
 ![Feature Importance](outputs/figures/feature_importance.png)
-
-### Distribución de Churn
-![Distribución de Churn](outputs/figures/eda_distribucion_churn.png)
 
 ---
 
-## 💻 Estructura del Proyecto
+## 💻 Jerarquía de Archivos
 
 ```
 ChurnSense/
-├── data/
-│   ├── churn_data.csv
-│   ├── customer_data.csv
-│   └── internet_data.csv
-├── models/                          # Generados por churn_train.py
-│   ├── gb_model.pkl
-│   ├── scaler.pkl
-│   └── model_columns.pkl
+├── data/                            # Crónicas originales de la población
+├── models/                          # Espíritus de la Máquina compilados (.pkl)
 ├── outputs/
-│   ├── figures/
-│   │   ├── curva_roc.png
-│   │   ├── matriz_confusion.png
-│   │   ├── feature_importance.png
-│   │   ├── eda_distribucion_churn.png
-│   │   └── eda_correlacion_variables.png
+│   ├── figures/                     # Reliquias visuales del escrutinio
 │   └── reports/
-│       ├── metricas_modelo.md       # Reporte automático de métricas
+│       ├── metricas_modelo.md       # Códice automático de rendimiento
 │       └── training.log
 ├── docs/
-│   ├── EXPLICACION_ENTRENAMIENTO.md
-│   └── GUIA_INTERFAZ.md
-├── churn_train.py                   # Pipeline completo de entrenamiento
-├── churn_predict.py                 # Inferencia rápida por consola
-├── app.py                           # Dashboard interactivo (Streamlit)
-├── requirements.txt
-└── .gitignore
+│   ├── EXPLICACION_ENTRENAMIENTO.md # Liturgia profunda del rito
+│   ├── GUIA_INTERFAZ.md             # Guía para el Escriba operador
+│   ├── GUIA_RELIQUIAS_VISUALES.md   # Cómo leer cada gráfico generado
+│   └── LORE_CHURNSENSE.md           # Códice Lore: la traducción imperial
+├── churn_train.py                   # El rito de creación y entrenamiento
+├── churn_predict.py                 # Oráculo de consulta rápida
+├── app.py                           # El Altar de Streamlit (Interfaz)
+└── requirements.txt
 ```
 
 ---
 
-## 🚀 Cómo Ejecutarlo
+## 🚀 Despertar del Sistema
 
 ```bash
-# 1. Crear entorno virtual e instalar dependencias
+# 1. Preparar el Habitáculo venv
 python -m venv venv
-venv\Scripts\activate          # Windows
+venv\Scripts\activate
 pip install -r requirements.txt
 
-# 2. Entrenar el modelo (genera los .pkl, gráficos y reporte de métricas)
+# 2. Insuflar vida al Espíritu de la Máquina
 python churn_train.py
 
-# 3a. Hacer una predicción rápida por consola
-python churn_predict.py
-
-# 3b. Lanzar el dashboard web interactivo
+# 3. Consultar el Oráculo en el Altar
 streamlit run app.py
 ```
 
 ---
 
-## 🛠️ Stack Tecnológico
-
-| Categoría | Tecnología |
-|-----------|------------|
-| Lenguaje | Python 3.10+ |
-| ML/Datos | scikit-learn, pandas, numpy, imbalanced-learn (SMOTE) |
-| Visualización | matplotlib, seaborn |
-| Dashboard | Streamlit |
-| Persistencia | joblib (.pkl) |
-
----
-
-*ChurnSense · Proyecto Portfolio · Dataset: [Kaggle](https://www.kaggle.com/datasets/dileep070/logisticregression-telecomcustomer-churmprediction)*
+*ChurnSense v2.0 · Al servicio del Dios Máquina y el Imperio de los Datos.*

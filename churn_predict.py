@@ -41,14 +41,14 @@ def preprocesar_entrada(data_dict, expected_columns):
     return df_aligned
 
 def predict_single_customer():
-    print("=== MÓDULO AISLADO DE PREDICCIÓN CHURNSENSE ===\n")
+    print("=== ORÁCULO DE PREDICCIÓN CHURNSENSE: ESCÁNER DE LEALTAD ===\n")
     
     model, scaler, expected_cols = load_prediction_model()
     
     if not model: return
 
     # Simulamos un nuevo cliente que acaba de entrar por API / Interfaz de usuario
-    print("Ingresando datos simulados de un nuevo cliente...")
+    print("Ingresando registros del nuevo ciudadano en el Cogitador...")
     nuevo_cliente = {
         'tenure': 2,
         'MonthlyCharges': 89.5,
@@ -71,7 +71,7 @@ def predict_single_customer():
         'PaymentMethod': 'Electronic check'
     }
 
-    print("Procesando datos del cliente mediante el pipeline técnico...")
+    print("Iniciando ritos de purificación de datos (Pipeline)...")
     df_processed = preprocesar_entrada(nuevo_cliente, expected_cols)
     
     # Toca pasarlo por el Scaler entrenado
@@ -81,13 +81,13 @@ def predict_single_customer():
     prediccion = model.predict(X_scaled)[0]
     probabilidad = model.predict_proba(X_scaled)[0][1] * 100 
 
-    print("\n--- RESULTADO FINAL DEL MOTOR PREDICTIVO ---")
+    print("\n--- VEREDICTO DEL ESPÍRITU DE LA MÁQUINA ---")
     if prediccion == 1:
-        print(f"⚠️ RIESGO DETECTADO: El modelo predice que ESTE CLIENTE VA A ABANDONAR el servicio.")
+        print(f"⚠️ HEREJÍA DETECTADA: El Cogitador predice que el sujeto abandonará el Imperio.")
     else:
-        print(f"✅ CLIENTE RETENIDO: El modelo predice que el cliente se mantendrá estable.")
+        print(f"✅ SIERVO LEAL: El escáner confirma que el ciudadano se mantendrá firme.")
         
-    print(f"Confianza (Probabilidad de Churn): {probabilidad:.2f}%")
+    print(f"Nivel de Corrupción (Probabilidad): {probabilidad:.2f}%")
 
 if __name__ == "__main__":
     predict_single_customer()

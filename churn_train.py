@@ -63,7 +63,7 @@ logger = logging.getLogger(__name__)
 # ──────────────────────────────────────────────
 def load_and_merge_data():
     """Carga y unifica los 3 CSVs usando customerID como clave primaria."""
-    logger.info("[1] Cargando datos...")
+    logger.info("[1] Recopilando crónicas sagradas...")
     df_churn    = pd.read_csv('data/churn_data.csv')
     df_customer = pd.read_csv('data/customer_data.csv')
     df_internet = pd.read_csv('data/internet_data.csv')
@@ -79,7 +79,7 @@ def load_and_merge_data():
 # ──────────────────────────────────────────────
 def clean_and_prepare_data(df):
     """Limpieza estructurada: nulos ocultos, encoding, separacion del target."""
-    logger.info("[2] Limpiando y preparando los datos...")
+    logger.info("[2] Iniciando rito de purificación y codificación binaria...")
 
     # TotalCharges viene con espacios en blanco en lugar de NaN
     # Usar asignación directa (no inplace) para compatibilidad con Pandas 3.x (Copy-on-Write)
@@ -104,7 +104,7 @@ def clean_and_prepare_data(df):
 # ──────────────────────────────────────────────
 def run_eda(df_raw, df_encoded):
     """Genera y exporta graficos exploratorios."""
-    logger.info("[3] Exportando EDA (graficos)...")
+    logger.info("[3] Forjando reliquias visuales (EDA)...")
     sns.set_theme(style="whitegrid")
 
     # 3a. Distribucion de Churn — hue explícito para Seaborn ≥ 0.14
@@ -140,7 +140,7 @@ def train_model(df_encoded):
       - StandardScaler
       - RandomizedSearchCV para hallar los mejores hiperparámetros
     """
-    logger.info("[4] Entrenando modelo...")
+    logger.info("[4] Despertando al Espíritu de la Máquina (Entrenamiento)...")
 
     X = df_encoded.drop('Churn', axis=1)
     y = df_encoded['Churn']
@@ -192,7 +192,7 @@ def evaluate_model(model, X_test_scaled, y_test):
     (como el reporte automático). Aprendí que es mejor retornar datos en vez de solo
     imprimirlos — así puedo reutilizarlos sin tener que parsear logs.
     """
-    logger.info("\n[5] Evaluación del rendimiento (25% prueba):")
+    logger.info("\n[5] Escrutinio final del modelo (Prueba en campo de batalla):")
 
     y_pred = model.predict(X_test_scaled)
     y_prob = model.predict_proba(X_test_scaled)[:, 1]
@@ -254,7 +254,7 @@ def evaluate_model(model, X_test_scaled, y_test):
 # ──────────────────────────────────────────────
 def plot_feature_importance(model, feature_names, top_n=12):
     """Exporta un grafico con las N variables más importantes para el modelo."""
-    logger.info(f"[6] Exportando Feature Importance (top {top_n})...")
+    logger.info(f"[6] Grabando el Códice de Tentaciones (Feature Importance, top {top_n})...")
 
     nombres_traducidos = [NOMBRES_ESPANOL.get(col, col) for col in feature_names]
     importances = model.feature_importances_
@@ -282,7 +282,7 @@ def generate_metrics_report(metrics, best_params, train_dist_before, train_dist_
     sin necesidad de abrir logs con timestamps. Aprendí que documentar los resultados
     de forma estructurada vale más que cualquier print() en la consola.
     """
-    logger.info("[7] Generando reporte de métricas...")
+    logger.info("[7] Imprimiendo el Códice de Rendimiento (Reporte en Markdown)...")
     timestamp = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
 
     report = f"""# 📈 Reporte de Métricas — ChurnSense
@@ -337,7 +337,7 @@ def generate_metrics_report(metrics, best_params, train_dist_before, train_dist_
 # ──────────────────────────────────────────────
 def save_artifacts(model, scaler, feature_names):
     """Guarda el modelo, escalador y columnas en disco para el módulo de predicción."""
-    logger.info("[8] Guardando artefactos (.pkl)...")
+    logger.info("[8] Sellando las Reliquias del Mechanicus (.pkl)...")
     joblib.dump(model,        'models/gb_model.pkl')
     joblib.dump(scaler,       'models/scaler.pkl')
     joblib.dump(feature_names,'models/model_columns.pkl')
@@ -348,9 +348,9 @@ def save_artifacts(model, scaler, feature_names):
 # MAIN
 # ──────────────────────────────────────────────
 def main():
-    print("=" * 55)
-    print("   CHURNSENSE — Pipeline de Entrenamiento v2.0")
-    print("=" * 55)
+    print("=" * 60)
+    print("   CHURNSENSE — Rito de Despertar del Cogitador v2.0")
+    print("=" * 60)
 
     df_raw     = load_and_merge_data()
     df_encoded = clean_and_prepare_data(df_raw)
